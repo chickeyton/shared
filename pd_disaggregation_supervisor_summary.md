@@ -13,7 +13,7 @@
 
 ## What the tests show
 
-![First-audio latency at 32 sessions: Thinker and Talker comparisons](../../artifacts/pd_supervisor_summary_20261130/first_audio_c32.png)
+![First-audio latency at 32 sessions: Thinker and Talker comparisons](./artifacts/pd_supervisor_summary_20261130/first_audio_c32.png)
 
 - **Read the chart:** 1× is the combined baseline; 2× means twice the wait. Compare within each row. All Thinker bars use turn HTTP and two GPUs. Talker bars use MiniCPM-o 4.5; their labels show API and total GPUs. Axes have different ranges.
 - **Thinker, Qwen3-Omni:** at 32 sessions, P/D increased first-audio wait **7.37× for short input** and **2.54× for long input**. EPD also lost to combined.
@@ -24,7 +24,7 @@
 
 ## Short and long inputs, across concurrency
 
-![MiniCPM-o comparison across all six concurrency levels in the completed sweeps](../../artifacts/pd_supervisor_summary_20261130/all_concurrency_minicpm.png)
+![MiniCPM-o comparison across all six concurrency levels in the completed sweeps](./artifacts/pd_supervisor_summary_20261130/all_concurrency_minicpm.png)
 
 - **Inputs:** short audio **5.469 seconds**; long audio **161.365 seconds plus eight video frames**.
 - **Load:** 1, 2, 4, 8, 16 and 32 simultaneous sessions/requests; three measured bursts per point after warmup.
@@ -33,7 +33,7 @@
 
 ## Native Thinker P/D was also tested — MiniCPM-o 4.5
 
-![Native Thinker P/D: full-audio short and Thinker-only short/long results](../../artifacts/pd_supervisor_summary_20261130/native_thinker_coverage.png)
+![Native Thinker P/D: full-audio short and Thinker-only short/long results](./artifacts/pd_supervisor_summary_20261130/native_thinker_coverage.png)
 
 | Native `/v1/duplex` test | Accepted performance coverage | Main result |
 | --- | --- | --- |
@@ -58,5 +58,5 @@
 - [MiniCPM Thinker report, including exceptions and missing coverage](minicpm_pd_disaggregation_analysis.md).
 - [Qwen Thinker HTTP report](thinker_http_turn_pd_report.md) · [Qwen Thinker-only report](thinker_only_duplex_pd_report.md) · [earlier Qwen turn-commit/audio report](thinker_epd_test_report.md).
 - [Talker report: both APIs, both GPU budgets, raw evidence and quality checks](minicpm_talker_pd_disaggregation_report.md). All **3,024 measured Talker requests passed** across HTTP and native tests.
-- Export charts: [C32 SVG](../../artifacts/pd_supervisor_summary_20261130/first_audio_c32.svg) / [PDF](../../artifacts/pd_supervisor_summary_20261130/first_audio_c32.pdf); [concurrency SVG](../../artifacts/pd_supervisor_summary_20261130/all_concurrency_minicpm.svg) / [PDF](../../artifacts/pd_supervisor_summary_20261130/all_concurrency_minicpm.pdf). [Sourced chart data](../../artifacts/pd_supervisor_summary_20261130/chart_data.json).
-- Native Thinker: [SVG](../../artifacts/pd_supervisor_summary_20261130/native_thinker_coverage.svg) / [PDF](../../artifacts/pd_supervisor_summary_20261130/native_thinker_coverage.pdf) / [chart data](../../artifacts/pd_supervisor_summary_20261130/native_thinker_chart_data.json).
+- Export charts: [C32 SVG](./artifacts/pd_supervisor_summary_20261130/first_audio_c32.svg) / [PDF](./artifacts/pd_supervisor_summary_20261130/first_audio_c32.pdf); [concurrency SVG](./artifacts/pd_supervisor_summary_20261130/all_concurrency_minicpm.svg) / [PDF](./artifacts/pd_supervisor_summary_20261130/all_concurrency_minicpm.pdf). [Sourced chart data](./artifacts/pd_supervisor_summary_20261130/chart_data.json).
+- Native Thinker: [SVG](./artifacts/pd_supervisor_summary_20261130/native_thinker_coverage.svg) / [PDF](./artifacts/pd_supervisor_summary_20261130/native_thinker_coverage.pdf) / [chart data](./artifacts/pd_supervisor_summary_20261130/native_thinker_chart_data.json).
