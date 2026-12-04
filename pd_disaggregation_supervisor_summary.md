@@ -24,9 +24,17 @@
 
 ## Short and long inputs, across concurrency
 
+| Test | Input source | Content | Prefix caching |
+| --- | --- | --- | --- |
+| **Short** | Repository asset `tests/assets/minicpmo_4_5/response_required_16k.wav` | **5.469 seconds of audio**, no video | **Disabled** (`enable_prefix_caching: false`) in combined and split layouts |
+| **Long** | **OmniInteract**, `1q1a/videos/0016.mp4` | Full **161.365-second audio** plus **eight uniformly sampled video frames** | **Disabled** (`enable_prefix_caching: false`) in combined and split layouts |
+
+Disabling prefix caching prevents automatic prompt-prefix KV reuse across independent requests. Native session-history KV retention and the intended P→D KV transfer remain enabled; these are separate from prefix caching.
+
+**Dataset coverage:** these are two fixed input samples, repeated at each concurrency level with matched inputs across combined and split layouts. The results characterize these workloads, not performance across the entire OmniInteract dataset.
+
 ![MiniCPM-o comparison across all six concurrency levels in the completed sweeps](./artifacts/pd_supervisor_summary_20261130/all_concurrency_minicpm.png)
 
-- **Inputs:** short audio **5.469 seconds**; long audio **161.365 seconds plus eight video frames**.
 - **Load:** 1, 2, 4, 8, 16 and 32 simultaneous sessions/requests; three measured bursts per point after warmup.
 - **Real exception:** MiniCPM Thinker P/D reduced short-input HTTP means by **6.7%–10.9% at 1–4 sessions**. It was roughly tied at 8, worse at 16/32, and **6.4%–44.8% slower for long input**.
 - **Thinker-only text checks also favored replicas:** Qwen P/D first-text latency at C32 was **3.98× short / 2.00× long** versus two combined replicas. MiniCPM was **9.56× slower for short input at C32**; its long-input coverage remained incomplete.
