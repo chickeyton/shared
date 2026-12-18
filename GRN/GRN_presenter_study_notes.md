@@ -2,7 +2,7 @@
 
 Prepared 2026-12-16, Asia/Shanghai. Audience assumption: engineers familiar with
 neural networks, with mixed familiarity with image generation. These notes map
-to the 19 core slides (including 01b, 04b, 08b and 09b) and four appendices in
+to the 20 core slides (including 01b, 04b, 08b and 09b) and four appendices in
 [the presentation](GRN_presentation.md).
 
 Quality and performance comparisons updated 2026-12-18 using the previously verified paper tables.
@@ -21,8 +21,8 @@ the figures, not by reading the notes verbatim.
 
 | Route | Slides | Suggested allocation |
 |---|---|---|
-| 15 minutes | 01–05, 07–10, 12–15, skip 04 and 09b | 7 min mechanism using original Figure 4 on 04b, 4 min speed/quality evidence, 2 min integration/developments, 2 min discussion |
-| 25 minutes | All 19 core slides | 11 min background/mechanism, 7 min speed/quality, 4 min integration/developments, 3 min questions |
+| 15 minutes | 01–05, 07–10, 12–16, skip 04 and 09b | 7 min mechanism using original Figure 4 on 04b, 4 min speed/quality evidence, 2 min integration/developments, 2 min discussion including 16 |
+| 25 minutes | All 20 core slides | 11 min background/mechanism, 7 min speed/quality, 4 min integration/developments, 3 min discussion including 16 |
 | 30 minutes | Core slides plus selected appendices | 12 min mechanism, 8 min evidence, 5 min integration/developments, 5 min discussion |
 
 For 15 minutes, explain the bit-versus-index distinction while showing slide 05.
@@ -582,6 +582,59 @@ baseline that can support the next controlled performance and quality study.”
 
 Invite the audience to choose the next engineering question: faithful serving,
 entropy-based schedule adaptation, token reuse or a distilled checkpoint.
+
+## 16 · Discussion: what HBQ contributes, and what refinement requires
+
+**Say:** “At fixed precision, HBQ is equivalent to uniform scalar quantization
+with ordered binary encoding. The hierarchy describes the significance of the
+bits; it does not produce a fundamentally different quantization grid. The
+representation and the refinement algorithm are separate design choices.”
+
+For a scalar bounded to [-1,1], M HBQ bits reconstruct
+`sum((2*b[j]-1) * 2**(-j), j=1..M)`. If k is the integer encoded by
+those bits, this is `-1 + (2*k+1)/2**M`: precisely the centers of 2**M
+equal-width bins. For M=4, x=0.30 maps to bin 10, bits 1010, and 0.3125.
+An ordinary uniform quantizer with the same centers and tie rules produces the
+same result. In HBQ's strict-greater-than test, exact internal boundaries go to
+the lower bin. Endpoint-inclusive grids or other rounding rules can differ.
+
+This equivalence concerns the forward quantization and representation. It does
+not establish identical training behavior for arbitrary implementations:
+straight-through gradients, losses, initialization and encoder/decoder training
+must also match. Nor is this an equivalence to every learned vector quantizer.
+HBQ avoids a learned codebook, but ordinary scalar quantization can do so too.
+
+The bit representation permits M binary heads (2M logits) instead of one
+2**M-way index head. That benefit also exists with ordinary uniform
+quantization followed by binary encoding; it is not exclusive to the recursive
+HBQ procedure. Baseline GRN uses the same selection probability for all bit
+significances; the hierarchy does not imply preferential randomization of less
+significant bits.
+
+The global refinement rule needs predictable labels, a random initial map and
+a repeated prediction/mixing process. It does not mathematically require HBQ.
+The paper's GRN_bit and GRN_ind experiments demonstrate bit versus bin-index
+prediction within the HBQ representation. They do not by themselves validate
+every alternative tokenizer. Using learned VQ indices or another discrete
+representation is a possible adaptation that generally needs retraining and
+quality evaluation, rather than a checkpoint-compatible substitution.
+
+Separate the evidence: the paper demonstrates a trained tokenizer and generator
+that work well together. Those system results do not establish that the HBQ
+quantization rule outperforms an equivalent uniform quantizer. Global refinement
+is the central generation mechanism being explained in this talk; the tokenizer,
+training and adaptive scheduling are additional parts of the proposed system.
+
+Discussion question: “If we keep the quantized labels identical, what changes
+when we replace recursive HBQ with uniform quantization plus binary encoding?”
+Answer: nothing in the forward representation, provided the stated conventions
+match. To study refinement's effect, keep the representation fixed and vary the
+update rule instead.
+
+Sources: [GRN §3.1, equations 1–3](https://arxiv.org/html/2604.13030v2#S3.SS1),
+[bit versus index experiments §4.5.1](https://arxiv.org/html/2604.13030v2#S4.SS5.SSS1).
+The uniform-quantizer equivalence above is an algebraic interpretation of the
+paper's equations, rather than a separate empirical result reported by its authors.
 
 ## Appendix A · A fair benchmark and our actual status
 

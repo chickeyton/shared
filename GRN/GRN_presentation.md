@@ -206,6 +206,17 @@ Reuse the runtime. Implement the GRN sampler and model contracts.
 
 ---
 
+## 16 · Discussion: separate quantization from refinement
+
+![height:365](grn_presentation_assets/16_discussion.png)
+
+**HBQ: uniform scalar quantization + binary encoding.**
+**Global refinement does not fundamentally require HBQ.**
+
+<small>Equivalence assumes the same bounded input, precision, bin centers and tie rules. GRN studies bit and bin-index prediction; other representations require adaptation/retraining. Quantizer equivalence does not imply identical trained systems. [HBQ §3.1](https://arxiv.org/html/2604.13030v2#S3.SS1) · [Prediction variants §4.5.1](https://arxiv.org/html/2604.13030v2#S4.SS5.SSS1).</small>
+
+---
+
 ## Appendix A · What a controlled serving comparison needs
 
 ![height:420](grn_presentation_assets/16_benchmark.png)

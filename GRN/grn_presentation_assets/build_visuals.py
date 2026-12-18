@@ -204,6 +204,17 @@ for y,head,body,col in [(4.9,'Mechanism','Discrete labels + global resampling',O
     a.text(.4,y,head,fontsize=25,color=col,va='center');box(a,4.8,y-.5,10.5,1,body,col,size=23)
 save(f,'15_takeaways')
 
+f,a=canvas()
+box(a,.3,5.7,15.3,.75,'Same quantized value; different descriptions of the operation',BLUE,size=23)
+box(a,.3,3.95,6.7,1.15,'Uniform scalar quantization\nBin index 10 → binary 1010',size=23)
+box(a,8.6,3.95,7,1.15,'HBQ binary decisions\nPath 1010 → same value',ORANGE,size=23)
+a.text(7.8,4.52,'=',ha='center',va='center',fontsize=36)
+a.text(8,3.35,'Example: x = 0.30, four bits → reconstructed value 0.3125',ha='center',fontsize=22)
+box(a,.3,1.7,15.3,.85,'Representation choice: bits / bin indices / other discrete codes',size=22)
+box(a,.3,.25,15.3,.85,'Refinement rule: predict → sample → mix → repeat',GREEN,size=24)
+arrow(a,8,1.6,8,1.2)
+save(f,'16_discussion')
+
 f,a=canvas();box(a,.3,4.8,5.2,1,'Matched workload',BLUE);box(a,10.2,4.8,5.3,1,'Matched quality target',GREEN)
 box(a,4.5,2.5,7,1.2,'Compare latency / throughput / memory',ORANGE);arrow(a,3,4.65,6,3.9);arrow(a,12.8,4.65,10,3.9)
 a.text(8,1.35,'GPU, resolution, batch, CFG, precision, backend, NFE',ha='center',fontsize=23)
