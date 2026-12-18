@@ -1,0 +1,29 @@
+[
+  {
+    "figure": 2,
+    "source": "https://arxiv.org/html/2604.13030v2/hbq.svg",
+    "download_date": "2026-12-18",
+    "license": "CC BY 4.0",
+    "file": "paper_fig2_hbq.svg",
+    "sha256": "b34ab8d144f33cc66bbfa44d95a8b078f12fac2318b4775079668539674e3359",
+    "changes": "None to artwork; SVG rendered to PNG for display"
+  },
+  {
+    "figure": 4,
+    "source": "https://arxiv.org/html/2604.13030v2/framework.svg",
+    "download_date": "2026-12-18",
+    "license": "CC BY 4.0",
+    "file": "paper_fig4_framework.svg",
+    "sha256": "868ffed04d04c1207bfb7070c02214b6aff558a71b0e298aa9fda07062d69a45",
+    "changes": "None to artwork; SVG rendered to PNG for display"
+  },
+  {
+    "figure": 3,
+    "source": "https://arxiv.org/html/2604.13030v2/vae_examples.png",
+    "download_date": "2026-12-18",
+    "license": "CC BY 4.0",
+    "file": "paper_fig3_hbq_examples.png",
+    "sha256": "f80900b8aae855b6fd0fb1a302f15a677cca96439da17f8f256dd709c759d7ac",
+    "changes": "None"
+  }
+]

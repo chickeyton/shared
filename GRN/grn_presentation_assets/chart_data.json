@@ -1,0 +1,80 @@
+{
+  "h100_table1": [
+    {
+      "model": "SD3 Medium",
+      "latency_seconds": 2.37,
+      "geneval": 0.62
+    },
+    {
+      "model": "SDXL",
+      "latency_seconds": 2.84,
+      "geneval": 0.55
+    },
+    {
+      "model": "FasterGRN",
+      "latency_seconds": 3.23,
+      "geneval": 0.71
+    },
+    {
+      "model": "GRN",
+      "latency_seconds": 6.55,
+      "geneval": 0.72
+    },
+    {
+      "model": "FLUX.1-dev",
+      "latency_seconds": 9.3,
+      "geneval": 0.67
+    }
+  ],
+  "adherence_comparison": [
+    {
+      "model": "GRN 2B",
+      "geneval": 0.72,
+      "dpg_bench": 85.64
+    },
+    {
+      "model": "FLUX.1-dev",
+      "geneval": 0.67,
+      "dpg_bench": 84.0
+    },
+    {
+      "model": "SD3 Medium",
+      "geneval": 0.62,
+      "dpg_bench": 84.1
+    },
+    {
+      "model": "SDXL",
+      "geneval": 0.55,
+      "dpg_bench": 74.7
+    }
+  ],
+  "paired_quality": {
+    "GRN": {
+      "GenEval": 0.72,
+      "DPG": 85.64,
+      "COCO2017_FID": 33.59
+    },
+    "FasterGRN": {
+      "GenEval": 0.71,
+      "DPG": 84.73,
+      "COCO2017_FID": 32.16
+    }
+  },
+  "source": "https://arxiv.org/html/2611.33982v1#S4",
+  "latency_ratios": {
+    "GRN_over_SD3": 2.763713080168776,
+    "GRN_over_SDXL": 2.306338028169014,
+    "FLUX_over_GRN": 1.419847328244275,
+    "GRN_over_FasterGRN": 2.027863777089783
+  },
+  "illustrative_adaptive_budgets": [
+    20,
+    35,
+    50
+  ],
+  "original_paper_latency_seconds": [
+    4,
+    12,
+    33
+  ]
+}
