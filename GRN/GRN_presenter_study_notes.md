@@ -2,7 +2,7 @@
 
 Prepared 2026-12-16, Asia/Shanghai. Audience assumption: engineers familiar with
 neural networks, with mixed familiarity with image generation. These notes map
-to the 20 core slides (including 01b, 04b, 08b and 09b) and four appendices in
+to the 21 core slides (including 01b, 04b, 08b, 09b and 16b) and four appendices in
 [the presentation](GRN_presentation.md).
 
 Quality and performance comparisons updated 2026-12-18 using the previously verified paper tables.
@@ -22,7 +22,7 @@ the figures, not by reading the notes verbatim.
 | Route | Slides | Suggested allocation |
 |---|---|---|
 | 15 minutes | 01–05, 07–10, 12–16, skip 04 and 09b | 7 min mechanism using original Figure 4 on 04b, 4 min speed/quality evidence, 2 min integration/developments, 2 min discussion including 16 |
-| 25 minutes | All 20 core slides | 11 min background/mechanism, 7 min speed/quality, 4 min integration/developments, 3 min discussion including 16 |
+| 25 minutes | All 21 core slides | 11 min background/mechanism, 7 min speed/quality, 4 min integration/developments, 3 min discussion including 16 and 16b |
 | 30 minutes | Core slides plus selected appendices | 12 min mechanism, 8 min evidence, 5 min integration/developments, 5 min discussion |
 
 For 15 minutes, explain the bit-versus-index distinction while showing slide 05.
@@ -635,6 +635,43 @@ Sources: [GRN §3.1, equations 1–3](https://arxiv.org/html/2604.13030v2#S3.SS1
 [bit versus index experiments §4.5.1](https://arxiv.org/html/2604.13030v2#S4.SS5.SSS1).
 The uniform-quantizer equivalence above is an algebraic interpretation of the
 paper's equations, rather than a separate empirical result reported by its authors.
+
+## 16b · Discussion: image latent representations and HBQ versus VQ
+
+The table distinguishes the generated image representation, not model weight
+precision. Stable Diffusion/SDXL use continuous VAE latents; FLUX.1 likewise
+uses continuous autoencoder latents. Their floating-point storage does not make
+them discrete categorical latents in the HBQ/VQ sense. VQ-Diffusion is an
+example that operates on discrete learned codebook indices. GRN predicts HBQ
+labels. Therefore, neither all diffusion models nor all visual generators use
+the same kind of latent representation.
+
+**Say:** “HBQ is a simple, competitive alternative to learned VQ—not a
+universally superior quantizer.”
+
+HBQ applies fixed uniform levels to individual scalar features, with a binary
+precision hierarchy and no learned codebook lookup. Learned VQ maps an entire
+feature vector to a learned codebook entry. Joint vector quantization can exploit
+relationships between components, whereas a learned codebook also brings storage,
+assignment and training challenges. HBQ's encoder can still learn relationships
+among channels; independent scalar quantization does not imply the complete
+learned system ignores them.
+
+GRN's reconstruction results support its trained HBQ tokenizer. Comparing those
+results with separately trained VQ tokenizers is not a controlled proof that the
+quantization rule alone is superior. To isolate that question, match bitrate,
+encoder/decoder capacity, training data and training effort, and report multiple
+reconstruction metrics. Generated-image quality needs a separate generator study.
+
+INT8, FP8 or 4-bit weight quantization compresses network parameters and sometimes
+activations; it does not imply that the model generates discrete image codes.
+For the 15-minute route, show this table as a continuation of section 16 and
+explain the continuous-versus-discrete distinction in one sentence.
+
+Sources: [SDXL pipeline](https://huggingface.co/docs/diffusers/api/pipelines/stable_diffusion/stable_diffusion_xl),
+[FLUX.1 pipeline](https://huggingface.co/docs/diffusers/api/pipelines/flux),
+[VQ-Diffusion paper](https://arxiv.org/abs/2111.14822),
+[GRN tokenizer and reconstruction results](https://arxiv.org/html/2604.13030v2#S3.SS1).
 
 ## Appendix A · A fair benchmark and our actual status
 

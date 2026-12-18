@@ -217,6 +217,21 @@ Reuse the runtime. Implement the GRN sampler and model contracts.
 
 ---
 
+## 16b · Discussion: image latent representations
+
+| Model / approach | Image latent representation |
+|---|---|
+| Stable Diffusion / SDXL | Continuous VAE features |
+| FLUX.1 | Continuous autoencoder features |
+| VQ-Diffusion | Discrete indices into a learned vector codebook |
+| GRN | HBQ bits encoding uniformly quantized scalar features |
+
+**HBQ is a simple, competitive alternative to learned VQ—not a universally superior quantizer.**
+
+<small>HBQ quantizes scalars independently; learned VQ quantizes vectors jointly. Compare reconstruction at matched bitrate and comparable training/model capacity. Weight quantization (e.g. INT8/FP8) is a separate topic. [SDXL](https://huggingface.co/docs/diffusers/api/pipelines/stable_diffusion/stable_diffusion_xl) · [FLUX.1](https://huggingface.co/docs/diffusers/api/pipelines/flux) · [VQ-Diffusion](https://arxiv.org/abs/2111.14822) · [GRN](https://arxiv.org/html/2604.13030v2#S3.SS1).</small>
+
+---
+
 ## Appendix A · What a controlled serving comparison needs
 
 ![height:420](grn_presentation_assets/16_benchmark.png)
