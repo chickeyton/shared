@@ -137,16 +137,7 @@ a.grid(alpha=.2);a.text(.02,.97,'Better adherence',transform=a.transAxes,va='top
 a.text(.02,.05,'Lower latency',transform=a.transAxes,fontsize=19)
 save(f,'09b_tradeoff')
 
-f,a=canvas()
-box(a,.5,5.2,7,.85,'Observed comparison',BLUE)
-box(a,8.5,5.2,7,.85,'Engineering explanation',ORANGE)
-box(a,.5,3.25,7,1.3,'GRN: 2B core, 6.55 s\nFLUX.1-dev: 12B core, 9.30 s')
-box(a,8.5,3.25,7,1.3,'Smaller backbone can reduce\nwork per network evaluation',ORANGE,size=22)
-arrow(a,7.65,3.9,8.3,3.9)
-box(a,.5,1.15,7,1.2,'FLUX time / GRN time = 1.42\nGRN takes about 30% less time',BLUE,size=22)
-box(a,8.5,1.15,7,1.2,'Fewer evaluations can help too\nwhen the shorter path preserves quality',size=21)
-a.text(8,.35,'Likely contributors, not an isolated causal test of discrete generation',ha='center',fontsize=22)
-save(f,'09c_why_speed')
+
 
 f,axs=plt.subplots(1,3,figsize=(16,6.7));f.subplots_adjust(left=.07,right=.98,bottom=.22,top=.83,wspace=.42)
 for ax,title,vals,limits,fmt in [(axs[0],'GenEval ↑',[.72,.71],(0,1),'.2f'),(axs[1],'DPG-Bench ↑',[85.64,84.73],(0,100),'.2f'),(axs[2],'COCO2017 FID ↓',[33.59,32.16],(0,40),'.2f')]:

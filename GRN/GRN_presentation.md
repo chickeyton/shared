@@ -148,14 +148,6 @@ GRN takes **30% less time than FLUX-dev**, **2.31× SDXL’s time**, and **2.76�
 
 ---
 
-## 09c · A smaller backbone can help explain the FLUX comparison
-
-![height:400](grn_presentation_assets/09c_why_speed.png)
-
-<small>Core parameter counts exclude encoders. Actual latency also depends on tokens, CFG, evaluations and kernels. Entropy-based adaptivity is not active in our released T2I/T2V path. [Reported comparison](https://arxiv.org/html/2611.33982v1#S4).</small>
-
----
-
 ## 10 · GRN leads these selected baselines on prompt adherence
 
 ![height:410](grn_presentation_assets/10_adherence.png)

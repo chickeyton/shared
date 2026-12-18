@@ -2,7 +2,7 @@
 
 Prepared 2026-12-16, Asia/Shanghai. Audience assumption: engineers familiar with
 neural networks, with mixed familiarity with image generation. These notes map
-to the 20 core slides (including 01b, 04b, 08b, 09b and 09c) and four appendices in
+to the 19 core slides (including 01b, 04b, 08b and 09b) and four appendices in
 [the presentation](GRN_presentation.md).
 
 Quality and performance comparisons updated 2026-12-18 using the previously verified paper tables.
@@ -21,8 +21,8 @@ the figures, not by reading the notes verbatim.
 
 | Route | Slides | Suggested allocation |
 |---|---|---|
-| 15 minutes | 01–05, 07–10, 12–15, skip 04 and 09b | 7 min mechanism using original Figure 4 on 04b, 4 min evidence including 09c, 2 min integration/developments, 2 min discussion |
-| 25 minutes | All 20 core slides | 11 min background/mechanism, 7 min speed/quality, 4 min integration/developments, 3 min questions |
+| 15 minutes | 01–05, 07–10, 12–15, skip 04 and 09b | 7 min mechanism using original Figure 4 on 04b, 4 min speed/quality evidence, 2 min integration/developments, 2 min discussion |
+| 25 minutes | All 19 core slides | 11 min background/mechanism, 7 min speed/quality, 4 min integration/developments, 3 min questions |
 | 30 minutes | Core slides plus selected appendices | 12 min mechanism, 8 min evidence, 5 min integration/developments, 5 min discussion |
 
 For 15 minutes, explain the bit-versus-index distinction while showing slide 05.
@@ -417,30 +417,6 @@ GRN lies above FLUX-dev and to its left in this study, but SDXL and SD3 Medium
 are farther left with lower adherence scores. This is a comparison of the
 reported operating points. It does not establish a Pareto frontier over every
 possible model, solver, checkpoint or quality metric.
-
-## 09c · Explain why GRN can be faster where the data show an advantage
-
-**Say:** “Against FLUX-dev in this experiment, GRN uses a smaller generation
-backbone: about 2B versus 12B parameters. That is a plausible contributor to
-lower evaluation cost. It is an engineering explanation, not a controlled
-experiment proving that discrete prediction itself caused the speedup.”
-
-For comparable sequence length and evaluation count, a smaller transformer
-usually reduces projection/feed-forward work and weight traffic. Actual
-attention cost depends on token count, width and architecture. Parameter count
-alone cannot predict latency, and it excludes the text encoder and decoder.
-
-Another possible source of savings is fewer full-network evaluations for the
-desired quality. That requires a suitable sampling trajectory, adaptive policy
-or trained student. Our released T2I/T2V adapter preserves the fixed curve and
-does not currently get entropy-based adaptive savings. Do not attribute this
-particular FLUX comparison to adaptivity without evidence of its active policy.
-
-HBQ bit prediction does not make the backbone use binary matrix multiplication.
-It also does not guarantee fewer attention tokens than a diffusion transformer:
-effective spatial compression and patchification must be checked. Keeping these
-qualifications prevents a useful observed advantage from becoming an unsupported
-universal claim.
 
 ## 10 · Quality: compare adherence, then discuss other dimensions
 
